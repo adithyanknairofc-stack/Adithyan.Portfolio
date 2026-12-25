@@ -39,6 +39,7 @@ const LEARNING_TIMELINE = [
     bullets: [
       'Hands-on training in microcontroller programming, PCB design and sensor integration.',
       'PG main project: Timetable Manager for Staff Rooms & Classrooms (ATmega328P), with the PCB designed in Proteus and fabricated by etching.',
+      'PG mini project: Weather Monitoring System using ESP32.',
     ],
   },
   {
