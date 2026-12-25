@@ -82,6 +82,13 @@
         <header id="heroHeader" class="hero-header">
             <nav id="navBar" class="nav">
                 <div class="container">
+                    <!-- Live clock (driven by learning-curve.js) -->
+                    <div class="nav__clock" id="navClock" aria-label="Current date and time">
+                        <span class="nav__clock-dot" aria-hidden="true"></span>
+                        <span class="nav__clock-time"><span id="clockTime">--:--:--</span><span class="nav__clock-ampm" id="clockAmPm"></span></span>
+                        <span class="nav__clock-sep" aria-hidden="true"></span>
+                        <span class="nav__clock-date"><span class="nav__clock-day" id="clockDay"></span> <span id="clockDate"></span></span>
+                    </div>
                     <button type="button" id="hamburgerBtn" class="nav__hamburger-btn">
                         <span class="nav__hamburger-top"></span>
                         <span class="nav__hamburger-center"></span>
@@ -260,7 +267,7 @@ Adithyan K Nair">
 
         <!-- Footer -->
         <footer class="footer">
-            2026 Adithyan K Nair &bull; Embedded Hardware Engineer
+            &copy; <span class="js-year">2026</span> Adithyan K Nair &bull; Embedded Hardware Engineer
         </footer>
 
         <!-- Custom Coming Soon Modal -->

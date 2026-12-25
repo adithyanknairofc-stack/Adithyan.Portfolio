@@ -406,3 +406,8 @@ if (document.readyState === 'loading') {
 } else {
   initAnimatedFavicon();
 }
+
+// Footer year updates automatically
+document.querySelectorAll('.js-year').forEach(el => {
+  el.textContent = new Date().getFullYear();
+});

@@ -311,7 +311,42 @@ function initReveals() {
   targets.forEach(t => io.observe(t));
 }
 
+/* ------------------------------------------------------------------ */
+/* Live clock (top-left of the navbar) + auto-updating footer year      */
+/* ------------------------------------------------------------------ */
+function initClock() {
+  const timeEl = document.getElementById('clockTime');
+  const ampmEl = document.getElementById('clockAmPm');
+  const dayEl = document.getElementById('clockDay');
+  const dateEl = document.getElementById('clockDate');
+  if (!timeEl) return;
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const pad = n => String(n).padStart(2, '0');
+
+  const tick = () => {
+    const now = new Date();
+    const h = now.getHours();
+    timeEl.textContent = `${pad(h % 12 || 12)}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    ampmEl.textContent = h < 12 ? 'AM' : 'PM';
+    dayEl.textContent = DAYS[now.getDay()];
+    dateEl.textContent = `${pad(now.getDate())} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+    updateYear(now);
+    // re-align to the start of the next second so it never drifts
+    setTimeout(tick, 1000 - now.getMilliseconds());
+  };
+  tick();
+}
+
+function updateYear(now = new Date()) {
+  document.querySelectorAll('.js-year').forEach(el => {
+    el.textContent = now.getFullYear();
+  });
+}
+
 function initEnhancements() {
+  updateYear();
+  initClock();
   buildCircuitBackground();
   renderLearningTimeline();
   initHeroRoles();
