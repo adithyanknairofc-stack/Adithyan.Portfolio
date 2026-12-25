@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,25 +18,37 @@
     <link rel="stylesheet" href="./project.css" />
     <script src="./projects-data.js"></script>
     <script src="./index.js" defer></script>
+    <script src="./learning-curve.js" defer></script>
 
     <!-- Meta Tags -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Embedded Hardware Engineer" />
+    <meta name="description" content="Adithyan K Nair - Embedded Hardware Engineer. Multi-layer & high-speed PCB design, schematic architecture, prototyping and EMS coordination." />
     <meta name="keywords"
-        content="Adityan K Nair, Adithyan K Nair, Embedded Hardware Engineer, Portfolio, PCB Layout" />
-    <title>Adityan_K_Nair | Portfolio</title>
+        content="Adithyan K Nair, Embedded Hardware Engineer, Portfolio, PCB Layout, Altium Designer, Hardware Design" />
+    <meta name="author" content="Adithyan K Nair">
+    <meta name="theme-color" content="#0b0f0d">
+    <title>Adithyan K Nair | Portfolio</title>
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph (WhatsApp, LinkedIn, Facebook, Telegram, Slack...) -->
+    <!-- Link-preview crawlers need ABSOLUTE image URLs, relative paths are ignored. -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Adityan_K_Nair | Portfolio">
-    <meta property="og:description" content="Embedded Hardware Engineer">
-    <meta property="og:image" content="./assets/icons/apple-touch-icon-180x180.png">
+    <meta property="og:site_name" content="Adithyan K Nair">
+    <meta property="og:url" content="https://adithyanknairofc-stack.github.io/Adithyan.Portfolio/">
+    <meta property="og:title" content="Adithyan K Nair | Portfolio">
+    <meta property="og:description" content="Embedded Hardware Engineer - PCB design, high-speed layout, prototyping & EMS coordination.">
+    <meta property="og:image" content="https://adithyanknairofc-stack.github.io/Adithyan.Portfolio/assets/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://adithyanknairofc-stack.github.io/Adithyan.Portfolio/assets/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:alt" content="Adithyan K Nair">
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary">
-    <meta property="twitter:title" content="Adityan_K_Nair | Portfolio">
-    <meta property="twitter:description" content="Embedded Hardware Engineer">
-    <meta property="twitter:image" content="./assets/icons/apple-touch-icon-180x180.png">
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Adithyan K Nair | Portfolio">
+    <meta name="twitter:description" content="Embedded Hardware Engineer - PCB design, high-speed layout, prototyping & EMS coordination.">
+    <meta name="twitter:image" content="https://adithyanknairofc-stack.github.io/Adithyan.Portfolio/assets/og-image.jpg">
+    <link rel="canonical" href="https://adithyanknairofc-stack.github.io/Adithyan.Portfolio/">
 
     <!-- Icons -->
     <link rel="icon" href="./favicon.ico">
@@ -53,6 +66,17 @@
 </head>
 
 <body>
+    <!-- Animated PCB / circuit backdrop (fixed behind the whole site, built by learning-curve.js) -->
+    <div id="circuitBg" class="circuit-bg" aria-hidden="true">
+        <div class="circuit-bg__gradient"></div>
+        <div class="circuit-bg__grid"></div>
+        <svg class="circuit-bg__traces" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+        <div class="circuit-bg__log circuit-bg__log--left"><div class="circuit-bg__log-track"></div></div>
+        <div class="circuit-bg__log circuit-bg__log--right"><div class="circuit-bg__log-track circuit-bg__log-track--slow"></div></div>
+        <div class="circuit-bg__vignette"></div>
+        <div class="circuit-bg__noise"></div>
+    </div>
+
     <main>
         <!-- Hero Header -->
         <header id="heroHeader" class="hero-header">
@@ -74,6 +98,9 @@
                             <a class="nav__list-link" href="#works">Works </a>
                         </li>
                         <li class="nav__list-item">
+                            <a class="nav__list-link" href="#learning">Learning Curve </a>
+                        </li>
+                        <li class="nav__list-item">
                             <a class="nav__list-link" href="#contact">Contact </a>
                         </li>
                     </ul>
@@ -81,22 +108,47 @@
             </nav>
             <section class="header__container container">
                 <div class="header__left">
-                    <span class="header__sup-text">Hello There! I'm&nbsp;<span
-                            style="font-weight: 800; color: #00FF94; font-size: 1.6rem;">Adithyan K
-                            Nair</span>&nbsp;a</span>
+                    <div class="header__intro">
+                        <span class="header__avatar">
+                            <img src="./assets/profile.jpg" alt="Adithyan K Nair" width="240" height="240"
+                                fetchpriority="high" decoding="async" />
+                        </span>
+                        <span class="header__sup-text">Hello There! I'm&nbsp;<span
+                                style="font-weight: 800; color: #00FF94; font-size: 1.6rem;">Adithyan K
+                                Nair</span>&nbsp;a</span>
+                    </div>
                     <h1 class="header__title">
                         <span class="header__title-1" data-role="EMBEDDED">Embedded</span>
                         <span class="header__title-2" data-role="HARDWARE ENGINEER">HARDWARE ENGINEER</span>
                     </h1>
+                    <!-- Rotating specialisation line (text driven by learning-curve.js) -->
+                    <div class="header__role" aria-live="polite">
+                        <span id="heroRole" class="header__role-text">Multi-Layer PCB Design</span>
+                    </div>
                     <p class="header__msg">A hardware design engineer dedicated to building efficient embedded systems.
                         Experienced in multi-layer PCB layout, hands-on prototype fabrication, and SMD soldering, with a
                         proven track record of bridging the gap between firmware development and full-scale EMS
                         production coordination.</p>
-                    <a href="./assets/resume/resume.pdf" target="_blank" class="header__resume">Resume</a>
-                    <a href="https://www.linkedin.com/in/adithyan-k-nair/" target="_blank"
-                        class="header__LinkedIn">LinkedIn</a>
+                    <ul class="header__stack" aria-label="Core tools and technologies">
+                        <li>Altium Designer</li>
+                        <li>2-6 Layer PCB</li>
+                        <li>USB 3.1 / MIPI</li>
+                        <li>STM32</li>
+                        <li>ESP32</li>
+                        <li>Quectel</li>
+                        <li>4G LTE / GNSS / LoRa</li>
+                        <li>RS485 / CAN</li>
+                    </ul>
+                    <div class="header__actions">
+                        <a href="./assets/resume/Adithyan_K_Nair_Resume.pdf" target="_blank" class="header__resume">Resume</a>
+                        <a href="https://www.linkedin.com/in/adithyan-k-nair/" target="_blank"
+                            class="header__LinkedIn">LinkedIn</a>
+                        <a href="#learning" class="header__pill js-scroll" title="See my learning curve">Learning Curve
+                            <span class="header__pill-arrow" aria-hidden="true">&rarr;</span></a>
+                    </div>
                 </div>
                 <div class="header__right">
+                    <span class="header__glow" aria-hidden="true"></span>
                     <img src="./assets/illustrations/new_header.svg" alt="Header section illustration" />
                 </div>
             </section>
@@ -149,6 +201,17 @@
             </div>
         </section>
 
+        <!-- Learning Curve / Education -->
+        <section id="learning" class="section container">
+            <h2 class="section__title">Learning Curve</h2>
+            <p class="learning__intro">From the classroom to the lab bench to production boards &mdash; newest first.</p>
+            <div class="timeline" id="learningTimeline">
+                <span class="timeline__track" aria-hidden="true"></span>
+                <span class="timeline__fill" id="timelineFill" aria-hidden="true"></span>
+                <!-- Entries are rendered by learning-curve.js -->
+            </div>
+        </section>
+
         <!-- Contact -->
         <section id="contact" class="section container">
             <h2 class="section__title">Let's Connect!</h2>
@@ -157,17 +220,17 @@
                     <!-- Hidden configuration fields for FormSubmit -->
                     <input type="hidden" name="_next" id="formSubmitNext" value="">
                     <input type="hidden" name="_subject" value="New message from portfolio visitor!">
-                    <input type="hidden" name="_autoresponse" value="Thank you for contacting me. I am Adityan K Nair, an Embedded Hardware Engineer.
+                    <input type="hidden" name="_autoresponse" value="Thank you for contacting me. I am Adithyan K Nair, an Embedded Hardware Engineer.
 
 Here are my contact details:
 Email: adithyanknair.ofc@gmail.com
 Phone: 9188708035
 
 My resume is attached/available here for your reference:
-https://adithyanknairofc-stack.github.io/Adithyan.Portfolio/assets/resume/resume.pdf
+https://adithyanknairofc-stack.github.io/Adithyan.Portfolio/assets/resume/Adithyan_K_Nair_Resume.pdf
 
 Best regards,
-Adityan K Nair">
+Adithyan K Nair">
 
                     <div class="contact__field-wrapper">
                         <label for="contactNameTxt">Name:</label>

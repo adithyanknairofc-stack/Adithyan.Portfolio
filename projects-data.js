@@ -210,6 +210,143 @@ const PROJECTS = [
     tech: ["STM32", "ESP32", "Arduino", "Altium Designer", "KiCad", "Embedded C"],
     challenges:
       "Balancing personal project work alongside professional responsibilities while pushing into unfamiliar hardware territory — each project is an opportunity to explore areas outside the day-to-day scope of professional work.",
+    // Rendered as individual project cards on project.html?id=project-8
+    subprojects: [
+      {
+        title: "Timetable Manager for Staff Rooms & Classrooms",
+        mcu: "ATmega328P",
+        tag: "PG Main Project",
+        photos: [
+          { src: "./assets/works/personal/timetable-manager-photo.jpg", caption: "Timetable Manager" },
+          { src: "./assets/works/personal/timetable-manager-schematic.png", caption: "Schematic Diagram" },
+          { src: "./assets/works/personal/timetable-manager-pcb-top.png", caption: "PCB - Top Layer" },
+          { src: "./assets/works/personal/timetable-manager-pcb-bottom.png", caption: "PCB - Bottom Layer" },
+        ],
+        description: [
+          "The Timetable Manager project is designed to automate the display and announcement of schedule details for an educational institution. The system is powered by an ATmega328PU microcontroller, which controls the entire process and interfaces with a 20×4 LCD display to show the timetable, current date, and time. The real-time data is fetched using a DS1307 RTC module, ensuring accurate timekeeping, even in the event of a power failure. The system also uses a TF-16P MP3 SD card module to store audio files, and a PAM8403 amplifier is employed to amplify the audio for announcement of faculty names and subjects at the start of each period through a 3W loudspeaker. The system is powered by two 18650 Li-Ion cells regulated by an LM7805 voltage regulator, ensuring smooth operation with a 5V supply.",
+          "The PCB for this project was designed in Proteus and fabricated using the etching process. The system is mounted on a double-layer PCB, which houses all components efficiently. Key features include LED indicators for power and time synchronization. In addition to the core features, the device is equipped with a preloaded timetable within the program. Future plans include the integration of RFID detection for attendance registration and a manual entry option for updating timetable data, making it even more dynamic and user-friendly.",
+        ],
+        tech: ["ATmega328P", "DS1307 RTC", "20×4 LCD", "TF-16P MP3", "PAM8403", "Proteus", "Double-Layer PCB"],
+      },
+      {
+        title: "Obstructive Parking Detector",
+        mcu: "ATmega8A",
+        photos: [
+          { src: "./assets/works/personal/parking-detector-photo.jpg", caption: "Obstructive Parking Detector" },
+          { src: "./assets/works/personal/parking-detector-schematic.png", caption: "Schematic Diagram" },
+          { src: "./assets/works/personal/parking-detector-pcb-bottom.png", caption: "PCB - Bottom Layer" },
+        ],
+        description: [
+          "The Obstructive Parking Detection Device with Parking Assistance is designed to detect obstacles and assist in parking by using ultrasonic sensors to monitor the left and right sides of the vehicle. The main controller of the system is the ATmega8A microcontroller, which processes the inputs from the ultrasonic sensors to detect obstacles. In Mode 1 (Obstructive Parking Detection), when an obstruction is detected, side-specific LEDs light up, a buzzer sounds, and detailed information is displayed on the I2C LCD screen. In Mode 2 (Parking Assistance), the system provides real-time feedback to guide the driver during parking, using distance data displayed on the LCD.",
+          "The device is powered by two 3.7V Li-ion batteries, which are connected in series to give a total of 7.4V. This voltage is regulated to 5V using an LM7805 voltage regulator to provide the necessary power to the system. The ultrasonic sensors emit high-frequency sound waves and measure the time it takes for the waves to return after hitting an object. The ATmega8A microcontroller calculates the distance of the obstacle based on the time delay and activates the appropriate feedback mechanisms. The custom PCB was designed in Proteus 8.7 and fabricated using the etching process, which involved drilling, soldering, and component placement.",
+        ],
+        tech: ["ATmega8A", "Ultrasonic Sensors", "I2C LCD", "LM7805", "Proteus 8.7", "Etched PCB"],
+      },
+      {
+        title: "Alcohol Detection & Engine Locking System",
+        mcu: "ATmega8A",
+        photos: [
+          { src: "./assets/works/personal/alcohol-engine-lock-photo.jpg", caption: "Alcohol Detection & Engine Locking System" },
+          { src: "./assets/works/personal/alcohol-engine-lock-schematic.png", caption: "Schematic Diagram" },
+          { src: "./assets/works/personal/alcohol-engine-lock-pcb-bottom.png", caption: "PCB - Bottom Layer" },
+        ],
+        description: [
+          "The Alcohol Detection & Engine Locking System is designed to prevent drunk driving by detecting alcohol in the driver's breath and taking automated actions to ensure road safety. The system uses an MQ-3 alcohol sensor module to detect alcohol content in the driver's breath. Powered by two 3.7V Li-ion batteries regulated to 5V using the LM7805 voltage regulator, the system ensures a steady power supply to all its components, while a 7.4V supply is provided separately for powering the motor through an L293D H-Bridge motor driver. The ATmega8A microcontroller serves as the heart of the system, processing the data from the sensor to determine alcohol levels in the driver's breath and controlling the motor for engine locking operations.",
+          "When alcohol is detected, if the alcohol level is within safe limits, the 16x2 LCD displays a message indicating normal alcohol levels. However, if the detected alcohol level exceeds the predefined threshold, the system triggers an audible alarm using a buzzer and displays a warning message such as \"Alcohol Detected\" on the LCD. The system also disables the engine, preventing it from starting or shutting it down in a specified time while driving if alcohol is detected. The user has control over the engine through a start-stop button, allowing manual operation of the vehicle. The PCB for the system was designed in Proteus and fabricated using the etching process.",
+        ],
+        tech: ["ATmega8A", "MQ-3 Sensor", "L293D", "16x2 LCD", "LM7805", "Proteus"],
+      },
+      {
+        title: "IoT LPG Alert System",
+        mcu: "ESP8266",
+        photos: [
+          { src: "./assets/works/personal/iot-lpg-alert-photo.jpg", caption: "IoT LPG Alert System" },
+          { src: "./assets/works/personal/iot-lpg-alert-schematic.png", caption: "Schematic Diagram" },
+          { src: "./assets/works/personal/iot-lpg-alert-pcb-bottom.png", caption: "PCB - Bottom Layer" },
+        ],
+        description: [
+          "The IoT-Enabled LPG Alert System is designed to provide real-time monitoring of LPG gas leakage, ensuring safety in environments where gas is used. The system utilizes an ESP8266 NodeMCU microcontroller, which is equipped with Wi-Fi capabilities to transmit data to a smartphone via a web server. The gas sensor is used to detect the presence of LPG gas in the atmosphere. If the gas concentration exceeds a predefined threshold, the system triggers an alert by activating an LED and buzzer to notify users of the danger. The ESP8266 NodeMCU reads the analog values from the gas sensor and sends the gas concentration data to the web server, allowing users to monitor the gas levels remotely.",
+          "When the gas level increases beyond a safe limit, the system responds by turning on the LED to provide a visual warning and activating the buzzer, which increases in volume according to the gas concentration. This real-time feedback is critical for immediate action, ensuring the safety of the environment. The ESP8266 NodeMCU uses its Wi-Fi capability to communicate the gas level to smartphones, allowing users to take necessary precautions. The custom PCB for this system was designed in Proteus and fabricated using the etching process.",
+        ],
+        tech: ["ESP8266 NodeMCU", "Wi-Fi", "Web Server", "Gas Sensor", "Proteus", "IoT"],
+      },
+      {
+        title: "Heart Rate & Body Temperature Monitoring System",
+        mcu: "ATmega328P",
+        photos: [
+          { src: "./assets/works/personal/heart-rate-monitor-photo.jpg", caption: "Heart Rate & Body Temperature Monitoring System" },
+          { src: "./assets/works/personal/heart-rate-monitor-schematic.png", caption: "Schematic Diagram" },
+          { src: "./assets/works/personal/heart-rate-monitor-pcb-bottom.png", caption: "PCB - Bottom Layer" },
+        ],
+        description: [
+          "The Heart Rate & Temperature Monitoring System is designed to measure and display both heart rate and body temperature using the MAX30102 sensor module. The sensor operates by emitting red and infrared light through the fingertip and detecting the amount of light absorbed by the blood, which allows the system to calculate heart rate and SpO2 (blood oxygen saturation). The system is controlled by an ATmega328PU microcontroller, which processes the sensor data and displays it on a 16×2 LCD.",
+          "This device has three modes: heart rate mode, temperature mode, and view mode. In heart rate mode, the system measures and displays the user's heart rate (BPM). If the sensor does not detect a finger, it shows a \"No finger detected\" message. In temperature mode, the system measures and displays the user's body temperature. The user can switch between heart rate and temperature modes using a tactile push button. The view mode allows the user to view both heart rate and temperature readings for a specified duration of 5 seconds, without changing the active mode. The system is powered by two Li-ion cells (7.4V total), regulated to 5V using a 7805 voltage regulator. The device's PCB was designed in Proteus and fabricated through the etching process for a compact, user-friendly design.",
+        ],
+        tech: ["ATmega328P", "MAX30102", "SpO2 / BPM", "16×2 LCD", "7805", "Proteus"],
+      },
+      {
+        title: "Automated Cloth Line Retrieval System",
+        mcu: "ATmega8A",
+        photos: [
+          { src: "./assets/works/personal/cloth-line-retrieval-photo.jpg", caption: "Cloth Line Retrieval System" },
+          { src: "./assets/works/personal/cloth-line-retrieval-schematic.png", caption: "Schematic Diagram" },
+          { src: "./assets/works/personal/cloth-line-retrieval-pcb-bottom.png", caption: "PCB - Bottom Layer" },
+        ],
+        description: [
+          "The Automated Cloth Line Retrieval System is designed to retract a cloth line automatically when it detects rain or darkness. The system uses an ATmega8A microcontroller, which processes inputs from a rain sensor and an LDR sensor to determine the environmental conditions. The reed switch monitors the position of the cloth line. When rain or low light is detected, the microcontroller activates the L293D motor driver to operate the motor that pulls the cloth line in. The system alerts the user with a bi-color LED and a buzzer. The user can manually retract the cloth line using a reset button.",
+          "The system is powered by two 3.7V Li-ion batteries, connected in series to form 7.4V. This voltage is regulated to 5V using the LM7805 voltage regulator, which powers the system. The rain sensor detects water droplets, while the LDR sensor monitors ambient light levels to detect whether it is dark. The reed switch ensures that the motor does not retract the cloth line if it is already in its desired position. The custom PCB was designed in Proteus 8.7 and fabricated using the etching process.",
+        ],
+        tech: ["ATmega8A", "Rain Sensor", "LDR", "Reed Switch", "L293D", "Proteus 8.7"],
+      },
+      {
+        title: "Automatic Obstacle Avoidance Vehicle",
+        mcu: "ATmega16",
+        tag: "UG Main Project",
+        photos: [
+          { src: "./assets/works/personal/obstacle-avoidance-vehicle-photo.jpg", caption: "Automatic Obstacle Avoidance Vehicle" },
+        ],
+        description: [],
+        tech: ["ATmega16", "Ultrasonic Sensor", "Motor Driver", "Robotics"],
+      },
+      {
+        title: "Breath Alcohol Level Detector",
+        mcu: "LM3914",
+        tag: "UG Mini Project",
+        photos: [
+          { src: "./assets/works/personal/breath-alcohol-detector-photo.jpg", caption: "Breath Alcohol Level Detector" },
+        ],
+        description: [],
+        tech: ["LM3914", "MQ-3 Sensor", "LED Bar Graph", "Analog Design"],
+      },
+      {
+        title: "Smart Energy Saving Iron Box with Automatic Shutdown System",
+        mcu: "ATtiny85",
+        photos: [
+          { src: "./assets/works/personal/smart-iron-box-photo-1.jpg", caption: "Smart Energy Saving Iron Box" },
+          { src: "./assets/works/personal/smart-iron-box-photo-2.jpg", caption: "Smart Energy Saving Iron Box" },
+        ],
+        description: [],
+        tech: ["ATtiny85", "Relay", "Auto Shutdown", "Energy Saving"],
+      },
+      {
+        title: "Agriculture Irrigation Monitoring System",
+        mcu: "Arduino UNO",
+        photos: [
+          { src: "./assets/works/personal/irrigation-monitor-photo.jpg", caption: "Agriculture Irrigation Monitoring System" },
+        ],
+        description: [],
+        tech: ["Arduino UNO", "Temperature & Humidity", "Relay", "16x2 LCD"],
+      },
+      {
+        title: "Line Follower Robot",
+        mcu: "Arduino Uno",
+        photos: [
+          { src: "./assets/works/personal/line-follower-robot-photo.jpg", caption: "Line Follower Robot" },
+        ],
+        description: [],
+        tech: ["Arduino Uno", "IR Sensors", "Motor Driver", "Robotics"],
+      },
+    ],
   },
 ];
 

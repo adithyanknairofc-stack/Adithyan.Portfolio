@@ -47,7 +47,7 @@ window.addEventListener('resize', ()=>{
 
 // As the user scrolls, the active link should change based on the section currently displayed on the screen.
 window.addEventListener('scroll', ()=>{
-  const sections = document.querySelectorAll('#heroHeader, #technical_expertise, #works, #contact');
+  const sections = document.querySelectorAll('#heroHeader, #technical_expertise, #works, #learning, #contact');
 
   // Loop through sections and check if they are visible
   sections.forEach((section) => {
@@ -58,7 +58,7 @@ window.addEventListener('scroll', ()=>{
       const LINK = NAV_LINKS.filter(link => {
         return link.href.includes('#'+ID);
       })[0];
-      console.log(LINK);
+      if (!LINK) return;
       currentActiveLink.classList.remove(ACTIVE_LINK_CLASS);
       LINK.classList.add(ACTIVE_LINK_CLASS);
       currentActiveLink = LINK;
@@ -125,7 +125,7 @@ SERVICE_BOXES.forEach(technical_expertise => {
 
 // Handles smooth scrolling
 new SweetScroll({
-  trigger: '.nav__list-link',
+  trigger: '.nav__list-link, .js-scroll',
   easing: 'easeOutQuint',
   offset: NAV_BAR.getBoundingClientRect().height - 150
 });
@@ -139,7 +139,8 @@ if (WORKS_GRID && typeof PROJECTS !== 'undefined') {
       .map(b => `<span class="work__badge">${b}</span>`)
       .join('');
 
-    const isPersonal = project.id === 'project-8';
+    // Every card (including "My Personal Projects") now opens its detail page.
+    const isPersonal = false;
     const linkHref = isPersonal ? 'javascript:void(0)' : `./project.html?id=${project.id}`;
     const linkTitle = isPersonal ? 'Coming Soon' : `View ${project.title}`;
     const linkClass = isPersonal ? 'work__link-box work__link-box--disabled' : 'work__link-box';

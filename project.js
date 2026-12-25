@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function renderProject(project) {
   // Update page title
-  document.getElementById('pageTitle').textContent = `${project.title} | Adityan K Nair`;
+  document.getElementById('pageTitle').textContent = `${project.title} | Adithyan K Nair`;
   document.querySelector('meta[name="description"]').setAttribute(
     'content',
     `${project.title} - ${project.overview.slice(0, 150)}...`
@@ -77,6 +77,162 @@ function renderProject(project) {
   } else {
     document.getElementById('featuresBlock').style.display = 'none';
   }
+
+  // Sub-projects (used by "My Personal Projects")
+  if (project.subprojects && project.subprojects.length > 0) {
+    renderSubprojects(project.subprojects);
+  }
+
+  initLightbox();
+}
+
+function renderSubprojects(subprojects) {
+  const wrap = document.getElementById('subprojects');
+  if (!wrap) return;
+  wrap.hidden = false;
+
+  // Quick-jump index
+  const index = document.createElement('nav');
+  index.className = 'subprojects__index';
+  index.setAttribute('aria-label', 'Personal projects');
+
+  subprojects.forEach((sp, i) => {
+    const id = `sp-${i + 1}`;
+    const num = String(i + 1).padStart(2, '0');
+
+    const jump = document.createElement('a');
+    jump.href = `#${id}`;
+    jump.className = 'subprojects__index-link';
+    jump.innerHTML = `<span class="subprojects__index-num">${num}</span>`;
+    jump.appendChild(document.createTextNode(sp.title));
+    index.appendChild(jump);
+
+    const card = document.createElement('article');
+    card.className = 'subproject reveal';
+    card.id = id;
+
+    const head = document.createElement('header');
+    head.className = 'subproject__head';
+    head.innerHTML = `
+      <span class="subproject__num">${num}</span>
+      <div>
+        <h3 class="subproject__title"></h3>
+        <div class="subproject__meta"></div>
+      </div>`;
+    head.querySelector('.subproject__title').textContent = sp.title;
+    const meta = head.querySelector('.subproject__meta');
+    if (sp.mcu) {
+      const m = document.createElement('span');
+      m.className = 'subproject__mcu';
+      m.textContent = `using ${sp.mcu}`;
+      meta.appendChild(m);
+    }
+    if (sp.tag) {
+      const t = document.createElement('span');
+      t.className = 'subproject__tag';
+      t.textContent = sp.tag;
+      meta.appendChild(t);
+    }
+    card.appendChild(head);
+
+    if (sp.photos && sp.photos.length) {
+      const gallery = document.createElement('div');
+      gallery.className = `subproject__gallery subproject__gallery--${Math.min(sp.photos.length, 4)}`;
+      sp.photos.forEach((ph, pIdx) => {
+        const fig = document.createElement('figure');
+        fig.className = 'subproject__figure' + (pIdx === 0 ? ' subproject__figure--main' : '');
+        const img = document.createElement('img');
+        img.src = ph.src;
+        img.alt = ph.caption || sp.title;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.className = 'subproject__img js-zoomable';
+        fig.appendChild(img);
+        if (ph.caption) {
+          const cap = document.createElement('figcaption');
+          cap.textContent = ph.caption;
+          fig.appendChild(cap);
+        }
+        gallery.appendChild(fig);
+      });
+      card.appendChild(gallery);
+    }
+
+    (sp.description || []).forEach(par => {
+      const p = document.createElement('p');
+      p.className = 'project-detail__text subproject__text';
+      p.textContent = par;
+      card.appendChild(p);
+    });
+
+    if (sp.tech && sp.tech.length) {
+      const chips = document.createElement('div');
+      chips.className = 'project-detail__tech-grid subproject__chips';
+      sp.tech.forEach(t => {
+        const c = document.createElement('span');
+        c.className = 'project-detail__tech-chip';
+        c.textContent = t;
+        chips.appendChild(c);
+      });
+      card.appendChild(chips);
+    }
+
+    wrap.appendChild(card);
+  });
+
+  wrap.prepend(index);
+
+  // Scroll-reveal
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -80px 0px' })
+    : null;
+  wrap.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('is-visible'));
+}
+
+// Click any project image to view it full-size
+function initLightbox() {
+  const imgs = document.querySelectorAll('.project-detail__gallery-img, .js-zoomable');
+  if (!imgs.length) return;
+
+  const box = document.createElement('div');
+  box.className = 'lightbox';
+  box.innerHTML = `
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" alt="">
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>`;
+  document.body.appendChild(box);
+  const bigImg = box.querySelector('.lightbox__img');
+  const cap = box.querySelector('.lightbox__caption');
+
+  const close = () => {
+    box.classList.remove('show');
+    document.body.style.overflow = '';
+  };
+  imgs.forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', () => {
+      bigImg.src = img.currentSrc || img.src;
+      bigImg.alt = img.alt;
+      cap.textContent = img.alt;
+      box.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  box.addEventListener('click', e => {
+    if (e.target !== bigImg) close();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') close();
+  });
 }
 
 function showNotFound() {
