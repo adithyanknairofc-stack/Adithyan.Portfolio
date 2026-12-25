@@ -275,25 +275,6 @@ function renderSubprojectDetail(parent, sub, idx) {
     featuresBlock.style.display = 'none';
   }
 
-  // Previous / next personal project
-  const all = parent.subprojects;
-  const nav = document.createElement('nav');
-  nav.className = 'subproject-nav';
-  const mk = (i, dir) => {
-    const a = document.createElement('a');
-    a.className = `subproject-nav__link subproject-nav__link--${dir}`;
-    a.href = `${parentUrl}&sp=${i + 1}`;
-    a.innerHTML = `<span class="subproject-nav__label">${dir === 'prev' ? '← Previous' : 'Next →'}</span>`;
-    const t = document.createElement('span');
-    t.className = 'subproject-nav__title';
-    t.textContent = all[i].title;
-    a.appendChild(t);
-    return a;
-  };
-  nav.appendChild(mk((idx - 1 + all.length) % all.length, 'prev'));
-  nav.appendChild(mk((idx + 1) % all.length, 'next'));
-  document.querySelector('.project-detail__footer').before(nav);
-
   initLightbox();
 }
 

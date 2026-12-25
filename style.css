@@ -1260,17 +1260,13 @@ body {
 .header__pill-arrow { transition: transform .25s ease; }
 .header__pill:hover .header__pill-arrow { transform: translateX(3px); }
 
-/* Hero illustration: soft glow, gentle float, faded edges (hides the hard
-   bottom cut-off and stray artefacts of the traced artwork). */
+/* Hero illustration: crisp vector exploded-PCB (layers float/animate inside the SVG) */
 .header__right img {
     position: relative;
     display: block;
-    -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 90%);
-    mask-image: linear-gradient(to bottom, #000 58%, transparent 90%);
-    clip-path: inset(0 6% 0 0);
-    filter: saturate(1.15) drop-shadow(0 0 18px rgba(0, 255, 148, 0.18));
-    animation: hero-float 7s ease-in-out infinite;
-    will-change: transform;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 24px rgba(0, 255, 148, 0.12));
 }
 .header__glow {
     position: absolute;

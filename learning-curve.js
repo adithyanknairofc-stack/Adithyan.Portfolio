@@ -38,14 +38,15 @@ const LEARNING_TIMELINE = [
     subtitle: 'PG Diploma in Embedded System Design and Development · 2024',
     bullets: [
       'Hands-on training in microcontroller programming, PCB design and sensor integration.',
-      'PG main project: Timetable Manager for Staff Rooms & Classrooms (ATmega328P), with the PCB designed in Proteus and fabricated by etching.',
-      'PG mini project: Weather Monitoring System using ESP32.',
     ],
   },
   {
     title: 'University of Kerala',
     subtitle: 'MSc. Electronics · 2023',
-    bullets: [],
+    bullets: [
+      'PG main project: Timetable Manager for Staff Rooms & Classrooms (ATmega328P), with the PCB designed in Proteus and fabricated by etching.',
+      'PG mini project: Weather Monitoring System using ESP32.',
+    ],
   },
   {
     title: 'University of Kerala',
