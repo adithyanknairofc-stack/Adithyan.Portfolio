@@ -692,7 +692,14 @@
 
 /* Phone only: tidy the top bar on project pages */
 @media only screen and (max-width: 35.99em) {
-    #navBar:has(#backLink) .nav__list { align-items: center; gap: 1.4rem; }
-    #navBar:has(#backLink) .nav__list-item { transform: none; }
-    #navBar:has(#backLink) .nav__list-link { font-size: 1.3rem; white-space: nowrap; }
+    #navBar:has(#backLink) .nav__list { align-items: center; gap: 1.2rem; }
+    #navBar:has(#backLink) .nav__list-item { transform: none; margin-bottom: 0; }
+    #navBar:has(#backLink) .nav__list-link { font-size: 1.15rem; white-space: nowrap; }
+}
+
+/* Phone only: slimmer blurred top bar on project pages so it doesn't cover the heading */
+@media only screen and (max-width: 35.99em) {
+    #navBar:has(#backLink) { padding-top: 1.4rem; padding-bottom: 1.2rem; }
+    #navBar:has(#backLink) .nav__list-link::before { bottom: -6px; }
+    .project-detail { padding-top: 7.5rem; }
 }
