@@ -13,6 +13,7 @@ let currentActiveLink = document.querySelector('.nav__list-link.active');
 // Remove the active state once the breakpoint is reached
 const resetActiveState = ()=>{
   NAV_LIST.classList.remove('nav--active');
+  document.getElementById('navBar').classList.remove('nav--open');
   Object.assign(NAV_LIST.style, {
     height: null
   });
@@ -69,6 +70,7 @@ window.addEventListener('scroll', ()=>{
 // Shows & hide navbar on smaller screen
 HAMBURGER_BTN.addEventListener('click', ()=>{
   NAV_LIST.classList.toggle('nav--active');
+  document.getElementById('navBar').classList.toggle('nav--open', NAV_LIST.classList.contains('nav--active'));
   if (NAV_LIST.classList.contains('nav--active')) {
     Object.assign(document.body.style, {
       overflowY: 'hidden'

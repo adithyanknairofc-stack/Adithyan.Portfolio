@@ -689,3 +689,10 @@
 
 /* Personal projects grid spacing */
 .subprojects:has(.subprojects__grid) { gap: 0; }
+
+/* Phone only: tidy the top bar on project pages */
+@media only screen and (max-width: 35.99em) {
+    #navBar:has(#backLink) .nav__list { align-items: center; gap: 1.4rem; }
+    #navBar:has(#backLink) .nav__list-item { transform: none; }
+    #navBar:has(#backLink) .nav__list-link { font-size: 1.3rem; white-space: nowrap; }
+}

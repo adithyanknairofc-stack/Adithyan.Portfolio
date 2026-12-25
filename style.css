@@ -1524,3 +1524,25 @@ body { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .nav__clock, .nav__clock-dot { animation: none; }
 }
+
+/* ---------- Phone only (< 576px): hide clock while menu is open ---------- */
+.nav--open .nav__clock,
+.nav:has(.nav--active) .nav__clock { display: none; }
+
+/* ---------- Phone only (< 576px): projects in 2 columns ---------- */
+@media only screen and (max-width: 35.99em) {
+    .works { margin-left: -1%; margin-right: -1%; }
+    .work { width: 50%; padding: 1%; }
+    .work__box { padding: .8rem; }
+    .work__img-box,
+    .subprojects__grid .work__img-box { height: 110px; }
+    .work__title {
+        margin-top: .8rem;
+        font-size: 1.15rem;
+        line-height: 1.35;
+        min-height: 0;
+    }
+    .work__badges { gap: .4rem; padding-top: .8rem; }
+    .work__badge { font-size: .9rem; padding: .3rem .6rem; width: auto; min-height: 0; }
+    .subproject__card-tag { top: .5rem; left: .5rem; font-size: .8rem; padding: .2rem .6rem; }
+}
