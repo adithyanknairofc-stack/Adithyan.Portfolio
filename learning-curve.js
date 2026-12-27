@@ -350,6 +350,15 @@ function updateYear(now = new Date()) {
 function initCompactNav() {
   const nav = document.getElementById('navBar');
   if (!nav) return;
+  // In the compact bar, slide the clock group left into the empty side margin
+  const container = nav.querySelector('.container');
+  const setShift = () => {
+    if (!container) return;
+    const shift = Math.max(0, container.offsetLeft - 16);
+    nav.style.setProperty('--nav-left-shift', shift + 'px');
+  };
+  setShift();
+  window.addEventListener('resize', setShift);
   const THRESHOLD = 80;
   let ticking = false;
   const update = () => {
@@ -407,6 +416,28 @@ function initCallButton() {
   document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) closeCallCard(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCallCard(); });
 
+
+  // Email: pick a mail app
+  const mailBtn = document.getElementById('navMailBtn');
+  const mailList = document.getElementById('navMailList');
+  const mailCopy = document.getElementById('navMailCopy');
+  if (mailBtn && mailList) {
+    mailBtn.addEventListener('click', () => {
+      const open = mailList.hidden;
+      mailList.hidden = !open;
+      mailBtn.setAttribute('aria-expanded', String(open));
+    });
+    btn.addEventListener('click', () => { mailList.hidden = true; mailBtn.setAttribute('aria-expanded', 'false'); });
+  }
+  if (mailCopy) {
+    mailCopy.addEventListener('click', () => {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText('adithyanknair.ofc@gmail.com').then(() => {
+        mailCopy.textContent = 'Copied ✓';
+        setTimeout(() => { mailCopy.textContent = 'Copy address'; }, 1800);
+      }, () => {});
+    });
+  }
   if (copy) {
     copy.addEventListener('click', () => {
       const done = () => {

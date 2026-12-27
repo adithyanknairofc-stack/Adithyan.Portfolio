@@ -1820,3 +1820,62 @@ body:has(.nav--active) .nav__call--floating { display: none; }
     .nav, .nav__call-btn, .nav__call-card, .nav__left .nav__clock { transition: none; }
     .nav--compact .nav__left .nav__clock, .nav__call-icon, .nav__call-ring { animation: none !important; }
 }
+
+/* Compact bar: clock group glides left into the empty side margin */
+.nav__left { transition: transform .55s cubic-bezier(.2, .8, .2, 1); }
+.nav--compact .nav__left { transform: translate(calc(-1 * var(--nav-left-shift, 0px)), -50%); }
+
+/* Email option inside the call card */
+.nav__call-action--mail {
+    width: 100%;
+    margin-top: .8rem;
+    background: rgba(255, 183, 77, 0.08);
+    color: #ffc46b;
+    border: 1px solid rgba(255, 183, 77, 0.45);
+}
+.nav__call-action--mail:hover { background: rgba(255, 183, 77, 0.16); box-shadow: 0 0 16px rgba(255, 183, 77, 0.25); }
+.nav__mail-caret { margin-left: auto; transition: transform .25s ease; }
+.nav__call-action--mail[aria-expanded="true"] .nav__mail-caret { transform: rotate(180deg); }
+.nav__mail-list {
+    margin-top: .8rem;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px dashed rgba(255, 183, 77, 0.35);
+    background: rgba(255, 183, 77, 0.04);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .6rem;
+    animation: mail-drop .25s cubic-bezier(.2, .8, .2, 1);
+}
+.nav__mail-list[hidden] { display: none; }
+@keyframes mail-drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.nav__mail-title {
+    grid-column: 1 / -1;
+    margin: 0 0 .2rem;
+    font-size: 1.05rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #ffb74d;
+}
+.nav__mail-opt {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: .8rem .6rem;
+    border-radius: 6px;
+    border: 1px solid rgba(159, 181, 171, 0.3);
+    background: rgba(255, 255, 255, 0.02);
+    color: #d6e4dd;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+.nav__mail-opt:hover { border-color: #ffb74d; color: #ffc46b; background: rgba(255, 183, 77, 0.08); }
+
+/* Zoom the whole page out by 10% on tablet & desktop (phones unchanged) */
+@media only screen and (min-width: 36em) {
+    html { zoom: 0.9; }
+}
