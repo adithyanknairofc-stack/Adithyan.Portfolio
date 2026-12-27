@@ -344,9 +344,85 @@ function updateYear(now = new Date()) {
   });
 }
 
+/* ------------------------------------------------------------------ */
+/* Compact navbar on scroll + call button with WhatsApp fallback        */
+/* ------------------------------------------------------------------ */
+function initCompactNav() {
+  const nav = document.getElementById('navBar');
+  if (!nav) return;
+  const THRESHOLD = 80;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const compact = window.scrollY > THRESHOLD;
+    if (compact !== nav.classList.contains('nav--compact')) {
+      nav.classList.toggle('nav--compact', compact);
+      document.body.classList.toggle('nav-scrolled', compact);
+      if (!compact) closeCallCard();
+    }
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+}
+
+function closeCallCard() {
+  const btn = document.getElementById('navCallBtn');
+  const card = document.getElementById('navCallCard');
+  if (!btn || !card || card.hidden) return;
+  card.classList.remove('is-open');
+  btn.setAttribute('aria-expanded', 'false');
+  setTimeout(() => { if (!card.classList.contains('is-open')) card.hidden = true; }, 250);
+}
+
+function initCallButton() {
+  const wrap = document.getElementById('navCall');
+  const btn = document.getElementById('navCallBtn');
+  const card = document.getElementById('navCallCard');
+  const copy = document.getElementById('navCallCopy');
+  if (!wrap || !btn || !card) return;
+
+  // Desktop: sits in the navbar next to the clock. Tablet/phone: floating button, bottom-right.
+  const navLeft = wrap.parentElement;
+  const mq = window.matchMedia('(min-width: 62em)');
+  const place = () => {
+    closeCallCard();
+    if (mq.matches) { navLeft.appendChild(wrap); wrap.classList.remove('nav__call--floating'); }
+    else { document.body.appendChild(wrap); wrap.classList.add('nav__call--floating'); }
+  };
+  place();
+  if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (card.hidden) {
+      card.hidden = false;
+      requestAnimationFrame(() => card.classList.add('is-open'));
+      btn.setAttribute('aria-expanded', 'true');
+    } else {
+      closeCallCard();
+    }
+  });
+  document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) closeCallCard(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCallCard(); });
+
+  if (copy) {
+    copy.addEventListener('click', () => {
+      const done = () => {
+        copy.textContent = 'Copied ✓';
+        setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText('+919188708035').then(done, () => {});
+    });
+  }
+}
+
 function initEnhancements() {
   updateYear();
   initClock();
+  initCompactNav();
+  initCallButton();
   buildCircuitBackground();
   renderLearningTimeline();
   initHeroRoles();

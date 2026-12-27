@@ -27,6 +27,9 @@ const addPaddingToHeroHeaderFn = () => {
   const NAV_BAR_HEIGHT = NAV_BAR.getBoundingClientRect().height;
   const HEIGHT_IN_REM = NAV_BAR_HEIGHT / 10;
 
+  // Measure only the full-size bar (not the compact one shown while scrolled)
+  if (NAV_BAR.classList.contains('nav--compact')) return;
+
   // If hamburger button is active, do not add padding
   if (NAV_LIST.classList.contains('nav--active')) {
     return;
